@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文件伪装大师 - 无限制版本</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    
+    <!-- CSS 文件 -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/upload.css">
+    <link rel="stylesheet" href="css/animation.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/advanced.css">
+    
+    <style>
+        .unlimited-banner {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(40, 167, 69, 0.3);
+        }
+        
+        .unlimited-banner h2 {
+            margin: 0 0 10px 0;
+            font-size: 2rem;
+        }
+        
+        .unlimited-banner p {
+            margin: 0;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .unlimited-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .unlimited-feature {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        
+        .unlimited-feature h3 {
+            margin: 0 0 15px 0;
+            font-size: 1.3rem;
+        }
+        
+        .unlimited-feature p {
+            margin: 0;
+            opacity: 0.9;
+        }
+        
+        .progress-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            display: none;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #28a745, #20c997);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .progress-text {
+            color: white;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .memory-info {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            color: white;
+        }
+        
+        .memory-info h4 {
+            margin: 0 0 10px 0;
+            color: #ffc107;
+        }
+        
+        .memory-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        
+        .memory-stat {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .memory-stat .label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+        
+        .memory-stat .value {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="images/logo.svg" alt="文件伪装大师" class="logo">
+                <span class="logo-text">文件伪装大师</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">标准版</a>
+                <a href="#" class="nav-link active">无限制版</a>
+                <a href="test.html" class="nav-link">测试页面</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <main class="main-content">
+        <!-- 无限制横幅 -->
+        <div class="unlimited-banner">
+            <h2>🚀 无限制文件伪装</h2>
+            <p>支持任意大小的文件，无任何限制！使用流式处理技术，突破浏览器内存限制</p>
+        </div>
+
+        <!-- 无限制特性 -->
+        <div class="unlimited-features">
+            <div class="unlimited-feature">
+                <h3>∞ 无文件大小限制</h3>
+                <p>支持任意大小的文件，从几KB到几TB都可以处理</p>
+            </div>
+            <div class="unlimited-feature">
+                <h3>⚡ 流式处理技术</h3>
+                <p>使用先进的流式处理，避免内存溢出问题</p>
+            </div>
+            <div class="unlimited-feature">
+                <h3>🛡️ 完整性保证</h3>
+                <p>确保伪装后的文件完全可用，支持所有格式</p>
+            </div>
+            <div class="unlimited-feature">
+                <h3>📊 实时进度显示</h3>
+                <p>显示详细的处理进度和内存使用情况</p>
+            </div>
+        </div>
+
+        <!-- 文件上传区域 -->
+        <section class="upload-section">
+            <div class="upload-container">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <img src="images/icon-upload.svg" alt="上传文件">
+                    </div>
+                    <h3>拖拽文件到此处或点击选择</h3>
+                    <p>支持任意大小的文件，无任何限制</p>
+                    <input type="file" id="fileInput" multiple accept=".zip,.rar,.7z,.tar,.gz,.bz2,.xz,.lz4,.zst,.mp4,.avi,.mov,.mkv,.webm,.flv,.wmv,.3gp,.asf" style="display: none;">
+                    <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                        选择文件
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 进度显示 -->
+        <div class="progress-container" id="progressContainer">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">准备中...</div>
+        </div>
+
+        <!-- 内存信息 -->
+        <div class="memory-info" id="memoryInfo" style="display: none;">
+            <h4>💾 内存使用情况</h4>
+            <div class="memory-stats">
+                <div class="memory-stat">
+                    <div class="label">文件大小</div>
+                    <div class="value" id="fileSize">0 MB</div>
+                </div>
+                <div class="memory-stat">
+                    <div class="label">已处理</div>
+                    <div class="value" id="processedSize">0 MB</div>
+                </div>
+                <div class="memory-stat">
+                    <div class="label">处理进度</div>
+                    <div class="value" id="processProgress">0%</div>
+                </div>
+                <div class="memory-stat">
+                    <div class="label">剩余时间</div>
+                    <div class="value" id="remainingTime">计算中...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 文件列表 -->
+        <section class="file-list-section">
+            <div class="file-list-container">
+                <div class="file-list-header">
+                    <h3>文件列表</h3>
+                    <div class="file-list-actions">
+                        <button class="btn btn-primary" id="processAllBtn" disabled>
+                            <img src="images/icon-process.svg" alt="处理">
+                            开始处理所有文件
+                        </button>
+                        <button class="btn btn-secondary" id="clearAllBtn" disabled>
+                            <img src="images/icon-clear.svg" alt="清除">
+                            清除所有
+                        </button>
+                    </div>
+                </div>
+                <div class="file-list" id="fileList">
+                    <div class="empty-state">
+                        <img src="images/icon-upload.svg" alt="暂无文件">
+                        <p>暂无文件，请上传文件开始处理</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 功能特性 -->
+        <section class="features-section">
+            <div class="features-container">
+                <h2>无限制版本特性</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <img src="images/icon-archive.svg" alt="压缩包">
+                        </div>
+                        <h3>压缩包伪装</h3>
+                        <p>支持所有压缩包格式，确保解压后完全可用</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <img src="images/icon-video.svg" alt="视频">
+                        </div>
+                        <h3>视频文件伪装</h3>
+                        <p>支持所有视频格式，确保播放完全正常</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <img src="images/icon-image.svg" alt="图片">
+                        </div>
+                        <h3>图片载体</h3>
+                        <p>使用真实图片作为伪装载体，完美隐藏</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <img src="images/icon-batch.svg" alt="批量">
+                        </div>
+                        <h3>批量处理</h3>
+                        <p>支持同时处理多个文件，提高效率</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 成功模态框 -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <img src="images/success-icon.svg" alt="成功" class="success-icon">
+                <h3>处理完成！</h3>
+            </div>
+            <div class="modal-body">
+                <p id="successMessage">文件伪装完成，可以下载了！</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="downloadBtn">下载文件</button>
+                <button class="btn btn-secondary" id="closeModalBtn">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript 文件 -->
+    <script src="js/main.js"></script>
+    <script src="js/fileHandler.js"></script>
+    <script src="js/upload.js"></script>
+    <script src="js/process.js"></script>
+    <script src="js/archiveProcessor.js"></script>
+    <script src="js/videoProcessor.js"></script>
+    <script src="js/streamProcessor.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/advanced.js"></script>
+    
+    <script>
+        // 无限制版本特殊处理
+        class UnlimitedProcessor {
+            constructor() {
+                this.files = [];
+                this.isProcessing = false;
+                this.setupEventListeners();
+            }
+
+            setupEventListeners() {
+                const fileInput = document.getElementById('fileInput');
+                const uploadArea = document.getElementById('uploadArea');
+                const processAllBtn = document.getElementById('processAllBtn');
+                const clearAllBtn = document.getElementById('clearAllBtn');
+
+                fileInput.addEventListener('change', (e) => this.handleFileSelect(e));
+                
+                uploadArea.addEventListener('dragover', (e) => this.handleDragOver(e));
+                uploadArea.addEventListener('drop', (e) => this.handleDrop(e));
+                uploadArea.addEventListener('click', () => fileInput.click());
+
+                processAllBtn.addEventListener('click', () => this.processAllFiles());
+                clearAllBtn.addEventListener('click', () => this.clearAllFiles());
+            }
+
+            handleFileSelect(event) {
+                const files = Array.from(event.target.files);
+                this.addFiles(files);
+            }
+
+            handleDragOver(event) {
+                event.preventDefault();
+                event.currentTarget.classList.add('drag-over');
+            }
+
+            handleDrop(event) {
+                event.preventDefault();
+                event.currentTarget.classList.remove('drag-over');
+                const files = Array.from(event.dataTransfer.files);
+                this.addFiles(files);
+            }
+
+            addFiles(files) {
+                files.forEach(file => {
+                    // 完全无文件大小限制
+                    const fileInfo = {
+                        id: Date.now() + Math.random(),
+                        file: file,
+                        name: file.name,
+                        size: file.size,
+                        type: this.getFileType(file.name),
+                        status: 'pending',
+                        progress: 0
+                    };
+                    
+                    this.files.push(fileInfo);
+                });
+                
+                this.updateFileList();
+                this.updateButtons();
+            }
+
+            getFileType(filename) {
+                const extension = filename.split('.').pop().toLowerCase();
+                const archiveFormats = ['zip', 'rar', '7z', 'tar', 'gz', 'bz2', 'xz', 'lz4', 'zst'];
+                const videoFormats = ['mp4', 'avi', 'mov', 'mkv', 'webm', 'flv', 'wmv', '3gp', 'asf'];
+                
+                if (archiveFormats.includes(extension)) return 'archive';
+                if (videoFormats.includes(extension)) return 'video';
+                return 'other';
+            }
+
+            updateFileList() {
+                const fileList = document.getElementById('fileList');
+                
+                if (this.files.length === 0) {
+                    fileList.innerHTML = `
+                        <div class="empty-state">
+                            <img src="images/icon-upload.svg" alt="暂无文件">
+                            <p>暂无文件，请上传文件开始处理</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                fileList.innerHTML = this.files.map(fileInfo => `
+                    <div class="file-item" data-id="${fileInfo.id}">
+                        <div class="file-icon">
+                            <img src="images/icon-${fileInfo.type}.svg" alt="${fileInfo.type}">
+                        </div>
+                        <div class="file-info">
+                            <h4>${fileInfo.name}</h4>
+                            <p>${this.formatFileSize(fileInfo.size)}</p>
+                            <div class="file-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${fileInfo.progress}%"></div>
+                                </div>
+                                <span class="progress-text">${fileInfo.progress}%</span>
+                            </div>
+                        </div>
+                        <div class="file-actions">
+                            <button class="btn btn-sm btn-primary" onclick="unlimitedProcessor.processFile('${fileInfo.id}')" 
+                                    ${fileInfo.status === 'processing' ? 'disabled' : ''}>
+                                <img src="images/icon-process.svg" alt="处理">
+                                处理
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="unlimitedProcessor.removeFile('${fileInfo.id}')">
+                                <img src="images/icon-remove.svg" alt="删除">
+                                删除
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            updateButtons() {
+                const processAllBtn = document.getElementById('processAllBtn');
+                const clearAllBtn = document.getElementById('clearAllBtn');
+                
+                processAllBtn.disabled = this.files.length === 0 || this.isProcessing;
+                clearAllBtn.disabled = this.files.length === 0 || this.isProcessing;
+            }
+
+            async processFile(fileId) {
+                const fileInfo = this.files.find(f => f.id === fileId);
+                if (!fileInfo || fileInfo.status === 'processing') return;
+
+                fileInfo.status = 'processing';
+                this.isProcessing = true;
+                this.updateFileList();
+                this.updateButtons();
+
+                try {
+                    // 显示进度容器
+                    document.getElementById('progressContainer').style.display = 'block';
+                    document.getElementById('memoryInfo').style.display = 'block';
+                    
+                    // 更新内存信息
+                    this.updateMemoryInfo(fileInfo.file);
+                    
+                    // 处理文件
+                    const result = await this.processFileWithProgress(fileInfo);
+                    
+                    fileInfo.status = 'completed';
+                    fileInfo.progress = 100;
+                    fileInfo.result = result;
+                    
+                    this.updateFileList();
+                    this.showSuccessModal(fileInfo);
+                    
+                } catch (error) {
+                    console.error('处理文件失败:', error);
+                    fileInfo.status = 'error';
+                    fileInfo.error = error.message;
+                    this.updateFileList();
+                } finally {
+                    this.isProcessing = false;
+                    this.updateButtons();
+                    document.getElementById('progressContainer').style.display = 'none';
+                    document.getElementById('memoryInfo').style.display = 'none';
+                }
+            }
+
+            async processFileWithProgress(fileInfo) {
+                return new Promise(async (resolve, reject) => {
+                    try {
+                        // 使用流式处理器
+                        const result = await streamProcessor.processFileStream(
+                            fileInfo.file,
+                            (progress, processedBytes, totalBytes) => {
+                                fileInfo.progress = progress;
+                                this.updateProgress(progress, processedBytes, totalBytes);
+                                this.updateFileList();
+                            }
+                        );
+                        
+                        resolve(result);
+                    } catch (error) {
+                        reject(error);
+                    }
+                });
+            }
+
+            updateProgress(progress, processedBytes, totalBytes) {
+                const progressFill = document.getElementById('progressFill');
+                const progressText = document.getElementById('progressText');
+                
+                progressFill.style.width = `${progress}%`;
+                progressText.textContent = `处理中... ${progress.toFixed(1)}%`;
+                
+                // 更新内存统计
+                document.getElementById('processedSize').textContent = this.formatFileSize(processedBytes);
+                document.getElementById('processProgress').textContent = `${progress.toFixed(1)}%`;
+                
+                // 计算剩余时间
+                if (progress > 0) {
+                    const elapsed = Date.now() - this.startTime;
+                    const remaining = (elapsed / progress) * (100 - progress);
+                    document.getElementById('remainingTime').textContent = this.formatTime(remaining);
+                }
+            }
+
+            updateMemoryInfo(file) {
+                document.getElementById('fileSize').textContent = this.formatFileSize(file.size);
+                document.getElementById('processedSize').textContent = '0 MB';
+                document.getElementById('processProgress').textContent = '0%';
+                document.getElementById('remainingTime').textContent = '计算中...';
+                this.startTime = Date.now();
+            }
+
+            async processAllFiles() {
+                if (this.isProcessing) return;
+                
+                for (const fileInfo of this.files) {
+                    if (fileInfo.status === 'pending') {
+                        await this.processFile(fileInfo.id);
+                    }
+                }
+            }
+
+            removeFile(fileId) {
+                this.files = this.files.filter(f => f.id !== fileId);
+                this.updateFileList();
+                this.updateButtons();
+            }
+
+            clearAllFiles() {
+                this.files = [];
+                this.updateFileList();
+                this.updateButtons();
+            }
+
+            showSuccessModal(fileInfo) {
+                const modal = document.getElementById('successModal');
+                const message = document.getElementById('successMessage');
+                const downloadBtn = document.getElementById('downloadBtn');
+                
+                message.textContent = `文件 ${fileInfo.name} 伪装完成！`;
+                
+                downloadBtn.onclick = () => {
+                    const url = URL.createObjectURL(fileInfo.result);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = fileInfo.name.replace(/\.[^/.]+$/, '.png');
+                    a.click();
+                    URL.revokeObjectURL(url);
+                };
+                
+                modal.style.display = 'flex';
+            }
+
+            formatFileSize(bytes) {
+                if (bytes === 0) return '0 Bytes';
+                const k = 1024;
+                const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB', 'PB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+            }
+
+            formatTime(milliseconds) {
+                const seconds = Math.floor(milliseconds / 1000);
+                const minutes = Math.floor(seconds / 60);
+                const hours = Math.floor(minutes / 60);
+                
+                if (hours > 0) {
+                    return `${hours}小时${minutes % 60}分钟`;
+                } else if (minutes > 0) {
+                    return `${minutes}分钟${seconds % 60}秒`;
+                } else {
+                    return `${seconds}秒`;
+                }
+            }
+        }
+
+        // 创建无限制处理器实例
+        const unlimitedProcessor = new UnlimitedProcessor();
+
+        // 模态框事件
+        document.getElementById('closeModalBtn').addEventListener('click', () => {
+            document.getElementById('successModal').style.display = 'none';
+        });
+
+        // 点击模态框外部关闭
+        document.getElementById('successModal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) {
+                e.currentTarget.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

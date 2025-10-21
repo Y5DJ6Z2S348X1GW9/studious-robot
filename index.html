@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文件伪装大师 - 图片伪装压缩包和视频</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/upload.css">
+    <link rel="stylesheet" href="css/animation.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/advanced.css">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部导航 -->
+        <header class="header">
+            <div class="logo">
+                <img src="images/logo.svg" alt="文件伪装大师" class="logo-img">
+                <h1>文件伪装大师</h1>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link active">首页</a>
+                <a href="unlimited.html" class="nav-link">无限制版</a>
+                <a href="#features" class="nav-link">功能</a>
+                <a href="#howto" class="nav-link">使用说明</a>
+                <a href="#about" class="nav-link">关于</a>
+            </nav>
+        </header>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 欢迎区域 -->
+            <section id="home" class="hero-section">
+                <div class="hero-content">
+                    <h2 class="hero-title">智能文件伪装</h2>
+                    <p class="hero-subtitle">用图片伪装压缩包和视频文件，保护您的隐私</p>
+                    <div class="hero-features">
+                        <div class="feature-item">
+                            <img src="images/icon-shield.svg" alt="安全" class="feature-icon">
+                            <span>安全可靠</span>
+                        </div>
+                        <div class="feature-item">
+                            <img src="images/icon-speed.svg" alt="快速" class="feature-icon">
+                            <span>快速处理</span>
+                        </div>
+                        <div class="feature-item">
+                            <img src="images/icon-compatible.svg" alt="兼容" class="feature-icon">
+                            <span>全格式支持</span>
+                        </div>
+                        <div class="feature-item">
+                            <img src="images/icon-batch.svg" alt="无限制" class="feature-icon">
+                            <span>无文件大小限制</span>
+                        </div>
+                    </div>
+                    <div class="hero-actions">
+                        <a href="#upload" class="btn btn-primary">开始伪装</a>
+                        <a href="unlimited.html" class="btn btn-secondary">无限制版本</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 文件上传区域 -->
+            <section class="upload-section">
+                <div class="upload-container">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">
+                            <img src="images/icon-upload.svg" alt="上传">
+                        </div>
+                        <h3>拖拽文件到此处或点击选择</h3>
+                        <p>支持所有格式的压缩包和视频文件</p>
+                        <input type="file" id="fileInput" multiple accept="*/*" style="display: none;">
+                        <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+                            选择文件
+                        </button>
+                    </div>
+                    
+                    <!-- 文件列表 -->
+                    <div class="file-list" id="fileList"></div>
+                    
+                    <!-- 处理按钮 -->
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" id="processBtn" disabled>
+                            <img src="images/icon-process.svg" alt="处理">
+                            开始伪装
+                        </button>
+                        <button class="btn btn-secondary" id="clearBtn" disabled>
+                            <img src="images/icon-clear.svg" alt="清除">
+                            清除列表
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 功能特性 -->
+            <section id="features" class="features-section">
+                <h2 class="section-title">核心功能</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon-large">
+                            <img src="images/icon-archive.svg" alt="压缩包伪装">
+                        </div>
+                        <h3>压缩包伪装</h3>
+                        <p>支持ZIP、RAR、7Z、TAR等所有压缩格式，伪装后完全可用</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-large">
+                            <img src="images/icon-video.svg" alt="视频伪装">
+                        </div>
+                        <h3>视频伪装</h3>
+                        <p>支持MP4、AVI、MKV、MOV等所有视频格式，播放无影响</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-large">
+                            <img src="images/icon-image.svg" alt="图片伪装">
+                        </div>
+                        <h3>图片伪装</h3>
+                        <p>使用真实图片作为伪装载体，完美隐藏文件内容</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-large">
+                            <img src="images/icon-batch.svg" alt="批量处理">
+                        </div>
+                        <h3>批量处理</h3>
+                        <p>支持同时处理多个文件，提高工作效率</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 使用说明 -->
+            <section id="howto" class="howto-section">
+                <h2 class="section-title">使用说明</h2>
+                <div class="steps-container">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>选择文件</h3>
+                            <p>上传需要伪装的压缩包或视频文件</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>开始伪装</h3>
+                            <p>点击处理按钮，系统自动生成伪装图片</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>下载文件</h3>
+                            <p>下载伪装后的图片文件</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>恢复使用</h3>
+                            <p>将文件后缀改回原格式即可正常使用</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 关于信息 -->
+            <section id="about" class="about-section">
+                <h2 class="section-title">关于我们</h2>
+                <div class="about-content">
+                    <p>文件伪装大师是一款专业的文件伪装工具，帮助用户保护隐私文件。我们致力于提供安全、可靠、易用的文件伪装服务。</p>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">成功率</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">∞</span>
+                            <span class="stat-label">文件大小</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">全格式</span>
+                            <span class="stat-label">支持</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>&copy; 2024 文件伪装大师. 保护您的隐私，从文件伪装开始.</p>
+        </footer>
+    </div>
+
+    <!-- 加载提示 -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <img src="images/loading-spinner.svg" alt="加载中">
+            <p>正在处理文件...</p>
+        </div>
+    </div>
+
+    <!-- 成功提示 -->
+    <div class="success-modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <img src="images/success-icon.svg" alt="成功">
+            </div>
+            <h3>处理完成！</h3>
+            <p>文件已成功伪装，可以下载了</p>
+            <button class="btn btn-primary" id="downloadBtn">下载文件</button>
+            <button class="btn btn-secondary" id="closeModalBtn">关闭</button>
+        </div>
+    </div>
+
+    <!-- JavaScript 文件 -->
+    <script src="js/main.js"></script>
+    <script src="js/fileHandler.js"></script>
+    <script src="js/upload.js"></script>
+    <script src="js/process.js"></script>
+    <script src="js/archiveProcessor.js"></script>
+    <script src="js/videoProcessor.js"></script>
+    <script src="js/streamProcessor.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/advanced.js"></script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+/* 上传区域专用样式 */
+.upload-area {
+    position: relative;
+    overflow: hidden;
+}
+
+.upload-area::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.upload-area:hover::before {
+    left: 100%;
+}
+
+/* 拖拽状态样式 */
+.upload-area.dragover {
+    transform: scale(1.02);
+    box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+}
+
+.upload-area.dragover .upload-icon img {
+    animation: bounce 0.6s ease infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+/* 文件列表增强样式 */
+.file-list {
+    border: 1px solid #e9ecef;
+    border-radius: 10px;
+    background: white;
+}
+
+.file-item {
+    border-bottom: 1px solid #e9ecef;
+    position: relative;
+}
+
+.file-item:last-child {
+    border-bottom: none;
+}
+
+.file-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 4px;
+    background: transparent;
+    transition: background 0.3s ease;
+}
+
+.file-item.pending::before {
+    background: #ffc107;
+}
+
+.file-item.processing::before {
+    background: #17a2b8;
+}
+
+.file-item.completed::before {
+    background: #28a745;
+}
+
+.file-item.error::before {
+    background: #dc3545;
+}
+
+/* 文件进度条 */
+.file-progress {
+    width: 100%;
+    height: 4px;
+    background: #e9ecef;
+    border-radius: 2px;
+    margin-top: 0.5rem;
+    overflow: hidden;
+}
+
+.file-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+    position: relative;
+}
+
+.file-progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* 文件操作按钮 */
+.file-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-left: 1rem;
+}
+
+.file-action-btn {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.file-action-btn.remove {
+    background: #dc3545;
+    color: white;
+}
+
+.file-action-btn.remove:hover {
+    background: #c82333;
+    transform: scale(1.1);
+}
+
+.file-action-btn.download {
+    background: #28a745;
+    color: white;
+}
+
+.file-action-btn.download:hover {
+    background: #218838;
+    transform: scale(1.1);
+}
+
+.file-action-btn img {
+    width: 16px;
+    height: 16px;
+}
+
+/* 批量操作样式 */
+.batch-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e9ecef;
+}
+
+.batch-btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.batch-btn.select-all {
+    background: #17a2b8;
+    color: white;
+}
+
+.batch-btn.select-all:hover {
+    background: #138496;
+}
+
+.batch-btn.deselect-all {
+    background: #6c757d;
+    color: white;
+}
+
+.batch-btn.deselect-all:hover {
+    background: #5a6268;
+}
+
+/* 文件类型图标 */
+.file-icon {
+    position: relative;
+}
+
+.file-icon::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid white;
+}
+
+.file-icon.archive::after {
+    background: #fd7e14;
+}
+
+.file-icon.video::after {
+    background: #dc3545;
+}
+
+.file-icon.image::after {
+    background: #28a745;
+}
+
+.file-icon.other::after {
+    background: #6c757d;
+}
+
+/* 响应式上传区域 */
+@media (max-width: 768px) {
+    .upload-area {
+        padding: 2rem 1rem;
+    }
+    
+    .upload-icon img {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .upload-area h3 {
+        font-size: 1.1rem;
+    }
+    
+    .file-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .file-info {
+        width: 100%;
+    }
+    
+    .file-actions {
+        align-self: flex-end;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+    }
+}

@@ -1,0 +1,91 @@
+{
+  "generated_at": "2025-10-21T18:01:40.728472",
+  "total_files": 17,
+  "files": [
+    {
+      "filename": "favicon.svg",
+      "size": 315,
+      "type": "image"
+    },
+    {
+      "filename": "icon-archive.svg",
+      "size": 325,
+      "type": "image"
+    },
+    {
+      "filename": "icon-batch.svg",
+      "size": 533,
+      "type": "image"
+    },
+    {
+      "filename": "icon-clear.svg",
+      "size": 331,
+      "type": "image"
+    },
+    {
+      "filename": "icon-compatible.svg",
+      "size": 283,
+      "type": "image"
+    },
+    {
+      "filename": "icon-download.svg",
+      "size": 352,
+      "type": "image"
+    },
+    {
+      "filename": "icon-file.svg",
+      "size": 265,
+      "type": "image"
+    },
+    {
+      "filename": "icon-image.svg",
+      "size": 331,
+      "type": "image"
+    },
+    {
+      "filename": "icon-process.svg",
+      "size": 314,
+      "type": "image"
+    },
+    {
+      "filename": "icon-remove.svg",
+      "size": 245,
+      "type": "image"
+    },
+    {
+      "filename": "icon-shield.svg",
+      "size": 383,
+      "type": "image"
+    },
+    {
+      "filename": "icon-speed.svg",
+      "size": 236,
+      "type": "image"
+    },
+    {
+      "filename": "icon-upload.svg",
+      "size": 353,
+      "type": "image"
+    },
+    {
+      "filename": "icon-video.svg",
+      "size": 238,
+      "type": "image"
+    },
+    {
+      "filename": "loading-spinner.svg",
+      "size": 335,
+      "type": "image"
+    },
+    {
+      "filename": "logo.svg",
+      "size": 860,
+      "type": "image"
+    },
+    {
+      "filename": "success-icon.svg",
+      "size": 324,
+      "type": "image"
+    }
+  ]
+}
